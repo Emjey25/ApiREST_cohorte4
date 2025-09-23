@@ -1,12 +1,16 @@
 //los controller tiene el fin de manejar la logica de las rutas
 import UserModel from "../models/UserModel.js";
+import errorHandler from "../middlewares/Errors.js";
+import logger from "../utils/logger.js";
 
 export const CreateUser = async (req, res) => {
   try {
     const user = await UserModel.create(req.body);
     res.status(201).send(user);
+    logger.info("Usuario creado con éxito:", user);
   } catch (error) {
-    res.status(500).send({ error: "Error al crear el usuario" });
+    logger.error("Error al crear un usuario:", error);
+    errorHandler(error, req, res);
   }
 };
 
@@ -15,7 +19,7 @@ export const GetAllUsers = async (req, res) => {
     const users = await UserModel.find();
     res.status(200).send(users);
   } catch (error) {
-    res.status(500).send({ error: "Error al traer todos los usuarios" });
+    res.status(500).send({ error: "Error al obtener los usuarios" });
   }
 };
 

@@ -7,12 +7,13 @@ import {
   GetUserById,
   UpdateUser,
 } from "../controllers/UserController.js";
+import errorHandler from "../middlewares/Errors.js";
 
 const UserRouter = Router(); // Example route
 
 UserRouter.get("/", GetAllUsers);
 UserRouter.get("/:id", GetUserById);
-UserRouter.post("/", CreateUser);
+UserRouter.post("/", errorHandler, CreateUser);
 UserRouter.put("/:id", UpdateUser);
 UserRouter.delete("/:id", DeleteUser);
 

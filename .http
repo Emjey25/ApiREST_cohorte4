@@ -14,7 +14,7 @@ User-Agent: HTTPie/3.2.1
 Content-Type: application/json
 
 {
-    "name": "Juan Perez",
-    "email": "juan.perez@example.com",
+    "name": "cristian",
+    "email": "cristian@g.com",
     "password": "password123"
 }
